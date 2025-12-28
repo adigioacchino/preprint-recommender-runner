@@ -24,6 +24,8 @@ To set up the GitHub Actions workflow, follow the steps below.
 }
 ```
 
+Do not forget to push the folder with your seed papers to your repository, as the GitHub Actions workflow will need to access them.
+
 We recommend starting with 5 to 10 seed papers that are closely related to your research interests.
 Adding too few seed papers may result in less relevant recommendations, while adding too many results in higher number of suggestions, which reduces the interest of the daily recommendations.
 
@@ -44,3 +46,10 @@ This file should have the following structure:
 
 You can customize the `arxivCategories` and `biorxivCategories` fields to match your research interests.
 By removing one of the two fields, you can choose to monitor only one preprint server.
+
+Once more, do not forget to push the configuration file to your repository.
+
+## Running the workflow
+
+The GitHub Actions workflow is set to run daily at 3 AM UTC by default.
+You can modify the schedule by editing the `scheduled-run.yml` file located in the `.github/workflows` folder of your repository.

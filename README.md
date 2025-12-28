@@ -1,0 +1,46 @@
+# Preprint Recommender Runner
+
+This repository is linked to [`preprint-recommender`](https://github.com/adigioacchino/preprint-recommender) and is used to run the preprint recommender system using GitHub Actions.
+
+To set up the GitHub Actions workflow, follow the steps below.
+
+## Repository setup
+
+1. Create a duplicate of this repository using the "Use this template" button (more info in the official [GitHub documentation](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template)).
+2. Go to the "Settings" tab of your new repository.
+3. Select "Secrets and variables" > "Actions".
+4. Click on "New repository secret".
+5. Add a new secret with the name `GENAI_API_KEY` and set its value to your Google GenAI API key.
+
+## Seed papers setup
+
+1. Create a folder named `seed_papers` in the root of your forked repository.
+2. Add JSON files representing your seed papers in this folder. Each JSON file should have the following structure:
+
+```json
+{
+  "title": "Title of the seed paper",
+  "abstract": "Abstract of the seed paper"
+}
+```
+
+We recommend starting with 5 to 10 seed papers that are closely related to your research interests.
+Adding too few seed papers may result in less relevant recommendations, while adding too many results in higher number of suggestions, which reduces the interest of the daily recommendations.
+
+## Configuration setup
+
+As a last step, we need to configure `preprint-recommender` to decide which preprint servers we are interested in, and which categories to monitor.
+
+To do that, you need to create a configuration file named `preprint-recommender-config.json` in the root of your forked repository.
+This file should have the following structure:
+
+```json
+{
+  "seedFolder": "./seed_papers",
+  "arxivCategories": ["cs.AI", "cs.LG"],
+  "biorxivCategories": ["bioinformatics", "genomics"],
+}
+```
+
+You can customize the `arxivCategories` and `biorxivCategories` fields to match your research interests.
+By removing one of the two fields, you can choose to monitor only one preprint server.

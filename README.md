@@ -49,6 +49,23 @@ By removing one of the two fields, you can choose to monitor only one preprint s
 
 Once more, do not forget to push the configuration file to your repository.
 
+## (Optional) Email notifications setup
+
+If you want to receive email notifications with the daily recommendations, you need to set up an additional secret in your repository, which are used by the GitHub Actions workflow to send emails via SMTP.
+In the following steps, we will use a Gmail account as an example. Other email providers should work similarly, for more information check [this GitHub action](https://github.com/dawidd6/action-send-mail).
+
+To use Gmail, you need first to enable 2-Step Verification in your Google account (if not already done) and then create an [App Password](https://support.google.com/accounts/answer/185833?hl=en).
+Then, follow these steps:
+
+1. Go to the "Settings" tab of your forked repository.
+2. Select "Secrets and variables" > "Actions".
+3. Click on "New repository secret".
+4. Add a new secret with the name `EMAIL_USERNAME` and set its value to your Gmail address.
+5. Click on "New repository secret" again.
+6. Add a new secret with the name `EMAIL_PASSWORD` and set its value to the App Password you created earlier.
+
+With this configuration, you will receive an email (from your own Gmail address) every time the workflow runs, containing the daily recommendations.
+
 ## Running the workflow
 
 The GitHub Actions workflow is set to run daily at 3 AM UTC by default.

@@ -26,8 +26,20 @@ To set up the GitHub Actions workflow, follow the steps below.
 
 Do not forget to push the folder with your seed papers to your repository, as the GitHub Actions workflow will need to access them.
 
-We recommend starting with 5 to 10 seed papers that are closely related to your research interests.
+We recommend starting with about 10 seed papers that are closely related to your research interests.
 Adding too few seed papers may result in less relevant recommendations, while adding too many results in higher number of suggestions, which reduces the interest of the daily recommendations.
+
+### Tips for selecting seed papers
+
+A good set of seed papers is crucial for obtaining relevant recommendations.
+The objective is to balance specificity and diversity in the topics covered by the seed papers, so to have recommendations that are both relevant and varied.
+
+Here are some tips for selecting effective seed papers:
+
+- **Avoid Reviews**: Review articles are great, but often they cover a specific topic in a very broad way. This means they generally have broad abstracts, which in turns can result in tens of recommendations per day, most of which may not be relevant. Prefer research articles that focus on specific contributions. Use reviews only if they are very focused on a narrow topic.
+- **Cover each topic**: If your research interests span multiple topics, ensure that you include at least a seed paper for each of these topics.
+- **Avoid very similar papers**: Including multiple seed papers that are very similar to each other (such as v1 and v2 of a tool, or papers from the same research group on the same topic) is not useful. If you suggest many similar seed papers, this will also influence the threshold for recommendations (which is based on similarity to the seed papers), which might become too strict and likely exclude relevant recommendations that are not similar enough to the seed papers.
+- **Trial and error**: Try it out! You can always modify the seed papers later, and in general it takes a few iterations to find the best set of seed papers for your needs.
 
 ## Configuration setup
 
@@ -48,6 +60,17 @@ You can customize the `arxivCategories` and `biorxivCategories` fields to match 
 By removing one of the two fields, you can choose to monitor only one preprint server.
 
 Once more, do not forget to push the configuration file to your repository.
+
+### Tips for selecting categories
+
+The reason why we introduce category-based filtering is that the overall number of papers uploaded daily on preprint servers can be very large and easily fill the daily quota of the Google GenAI API key.
+By restricting the search to specific categories, we can reduce the number of candidate preprints to evaluate, while still obtaining relevant recommendations.
+
+A good starting point to choose categories is to use your seed papers!
+Look at the categories of those among them that are on arXiv and bioRxiv, and make sure to include those categories in your configuration file.
+For the papers that are not on these preprint servers, try to find the closest matching categories.
+
+If you want to receive more recommendations, you can always add more categories later: again, it is a trial-and-error process.
 
 ## (Optional) Email notifications setup
 
@@ -70,3 +93,6 @@ With this configuration, you will receive an email (from your own Gmail address)
 
 The GitHub Actions workflow is set to run daily at 3 AM UTC by default.
 You can modify the schedule by editing the `scheduled-run.yml` file located in the `.github/workflows` folder of your repository.
+
+To manually trigger the workflow, go to the "Actions" tab of your repository, select the "Scheduled Run" workflow from the left sidebar, and click on the "Run workflow" button.
+Keep in mind that if you use a free Google GenAI API key, you will have a limited number of requests per day (1000 as of the time of writing), so running manually the script might quickly exhaust your quota, or let the subsequent scheduled runs fail due to lack of quota.

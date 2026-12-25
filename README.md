@@ -86,8 +86,9 @@ Then, follow these steps:
 4. Add a new secret with the name `EMAIL_USERNAME` and set its value to your Gmail address.
 5. Click on "New repository secret" again.
 6. Add a new secret with the name `EMAIL_PASSWORD` and set its value to the App Password you created earlier.
+7. *(Optional)* Add a new secret with the name `EMAIL_RECIPIENT` and set its value to the email address that should receive the reports. If omitted, reports are sent to `EMAIL_USERNAME`. Using a dedicated secondary Gmail account for `EMAIL_USERNAME`/`EMAIL_PASSWORD` and your primary address for `EMAIL_RECIPIENT` keeps your main account credentials isolated.
 
-With this configuration, you will receive an email (from your own Gmail address) every time the workflow runs, containing the daily recommendations.
+With this configuration, you will receive an email every time the workflow runs (from `EMAIL_USERNAME`, delivered to `EMAIL_RECIPIENT` if set or to `EMAIL_USERNAME` otherwise), containing the daily recommendations.
 
 ## Running the workflow
 

@@ -2,7 +2,7 @@ name: Scheduled Preprint Recommender
 
 on:
   schedule:
-    - cron: "0 3 * * *" # Runs daily at 3 am UTC
+    - cron: "23 0 * * *" # Runs daily at 00:23 UTC (off top-of-hour to reduce GitHub cron drift)
   workflow_dispatch: # Allow manual trigger
 
 jobs:

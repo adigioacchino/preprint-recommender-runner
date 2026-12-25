@@ -92,7 +92,7 @@ With this configuration, you will receive an email every time the workflow runs 
 
 ## Running the workflow
 
-The GitHub Actions workflow is set to run daily at 3 AM UTC by default.
+The GitHub Actions workflow is set to run daily at 00:23 UTC by default (an off-top-of-hour minute helps reduce GitHub Actions scheduling drift).
 You can modify the schedule by editing the `scheduled-run.yml` file located in the `.github/workflows` folder of your repository.
 
 To manually trigger the workflow, go to the "Actions" tab of your repository, select the "Scheduled Run" workflow from the left sidebar, and click on the "Run workflow" button.
